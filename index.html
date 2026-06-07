@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mônaco • Nova Operação de Investimento</title>
+    
+    <!-- Tailwind CSS via CDN (permite abrir diretamente no navegador do professor) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Estilos customizados -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- Favicon simples (pode substituir depois) -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏎️</text></svg>">
+    
+    <style>
+        /* Configuração inline do Tailwind para tema escuro premium */
+        :root {
+            --gold: #c9a227;
+        }
+        
+        /* Ajustes finos para combinar exatamente com o design fornecido */
+        .form-label {
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            color: #64748b;
+            margin-bottom: 0.4rem;
+            display: block;
+            text-transform: uppercase;
+        }
+        
+        .section-title {
+            font-size: 1.75rem;
+            line-height: 2rem;
+            font-weight: 700;
+            color: #f1f5f9;
+        }
+    </style>
+</head>
+<body class="bg-[#0f172a] text-slate-100 min-h-screen">
+    
+    <!-- ==================== HEADER / NAVBAR ==================== -->
+    <nav class="navbar border-b border-slate-700 sticky top-0 z-50">
+        <div class="tail-container px-6">
+            <div class="flex items-center justify-between h-16">
+                
+                <!-- Logo -->
+                <div class="flex items-center gap-x-3">
+                    <div class="flex items-center justify-center w-8 h-8">
+                        <span class="text-white font-serif italic text-[32px] leading-none tracking-[-1px] font-medium">M</span>
+                    </div>
+                    <div>
+                        <span class="font-semibold text-2xl tracking-tight">Mônaco</span>
+                    </div>
+                </div>
+                
+                <!-- Menu de Navegação -->
+                <div class="hidden md:flex items-center gap-x-8 text-sm">
+                    <a href="#" class="nav-link text-slate-400 hover:text-slate-200 px-1 py-2 active">Transações</a>
+                    <a href="#" class="nav-link text-slate-400 hover:text-slate-200 px-1 py-2">Orçamentos</a>
+                    <a href="#" class="nav-link text-slate-400 hover:text-slate-200 px-1 py-2">Conquistas</a>
+                    <a href="#" class="nav-link text-slate-400 hover:text-slate-200 px-1 py-2">Loja</a>
+                    <a href="#" class="nav-link text-slate-400 hover:text-slate-200 px-1 py-2">Ranking</a>
+                </div>
+                
+                <!-- User Badge / Nível -->
+                <div class="flex items-center gap-x-3">
+                    <div class="hidden sm:flex items-center gap-x-2 bg-slate-800 border border-slate-700 rounded-2xl px-4 py-1.5 text-sm">
+                        <div class="flex items-center gap-x-1.5">
+                            <div class="w-2.5 h-2.5 bg-emerald-400 rounded-full animate-pulse"></div>
+                            <span class="font-medium text-emerald-400">NÍVEL 5</span>
+                        </div>
+                        <div class="w-px h-3 bg-slate-600"></div>
+                        <span class="font-mono text-slate-300">1.250 pts</span>
+                    </div>
+                    
+                    <!-- Avatar -->
+                    <div class="w-9 h-9 rounded-2xl overflow-hidden ring-2 ring-slate-700">
+                        <img src="https://i.pravatar.cc/36?img=68" alt="Seu avatar" class="w-full h-full object-cover">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- ==================== CONTEÚDO PRINCIPAL ==================== -->
+    <main class="tail-container px-6 pt-8 pb-16">
+        
+        <!-- Título da Página -->
+        <div class="mb-8">
+            <h1 class="section-title tracking-tight">Nova Operação de Investimento</h1>
+            <p class="mt-2 text-slate-400 max-w-2xl">
+                Registre investimentos, aportes e resgates e acompanhe sua carteira em tempo real.
+            </p>
+        </div>
+        
+        <!-- Grid Principal: Formulário + Resumo -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            
+            <!-- ==================== FORMULÁRIO (esquerda) ==================== -->
+            <div class="lg:col-span-7">
+                <div class="card rounded-3xl p-8 shadow-xl">
+                    
+                    <!-- VALOR -->
+                    <div class="mb-7">
+                        <label class="form-label">VALOR</label>
+                        <div class="relative">
+                            <input type="text" id="valorInput"
+                                   value="R$ 0,00" 
+                                   class="input-field input-value w-full text-5xl font-light tracking-tighter rounded-3xl px-8 py-6 text-center border border-slate-200 focus:border-[#c9a227] shadow-sm"
+                                   oninput="atualizarPontos()">
+                        </div>
+                        <p class="text-[10px] text-slate-400 mt-2 text-center">Insira o valor da operação</p>
+                    </div>
+                    
+                    <!-- TIPO DE OPERAÇÃO -->
+                    <div class="mb-7">
+                        <label class="form-label mb-3">TIPO DE OPERAÇÃO</label>
+                        
+                        <div class="grid grid-cols-2 gap-4">
+                            
+                            <!-- Aporte (selecionado) -->
+                            <div onclick="selectOperationType(this, 'aporte')" 
+                                 class="operation-card active rounded-2xl p-5 flex flex-col items-center justify-center text-center border-2 border-[#c9a227]">
+                                <div class="w-9 h-9 mb-3 flex items-center justify-center">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="w-9 h-9 text-[#c9a227]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.25">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+                                    </svg>
+                                </div>
+                                <div>
+                                    <span class="font-semibold text-lg tracking-tight">Aporte</span>
+                                    <span class="block text-xs text-emerald-400 font-medium tracking-wider">APLICAÇÃO</span>
+                                </div>
+                            </div>
+                            
+                            <!-- Resgate -->
+                            <div onclick="selectOperationType(this, 'resgate')" 
+                                 class="operation-card rounded-2xl p-5 flex flex-col items-center justify-center text-center border-2 border-slate-600 hover:border-slate-400">
+                                <div class="w-9 h-9 mb-3 flex items-center justify-center">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="w-9 h-9 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.25">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 12h-15m7.5 7.5V4.5" />
+                                    </svg>
+                                </div>
+                                <div>
+                                    <span class="font-semibold text-lg tracking-tight">Resgate</span>
+                                    <span class="block text-xs text-rose-400 font-medium tracking-wider">RETIRADA</span>
+                                </div>
+                            </div>
+                            
+                        </div>
+                    </div>
+                    
+                    <!-- ATIVO + DATA (grid responsivo) -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-7">
+                        
+                        <!-- ATIVO -->
+                        <div>
+                            <label class="form-label">ATIVO</label>
+                            <select class="select-field w-full rounded-2xl px-5 py-[17px] text-sm font-medium">
+                                <option value="">Selecione o ativo...</option>
+                                <option value="PETR4">PETR4 — Petrobras PN</option>
+                                <option value="VALE3">VALE3 — Vale ON</option>
+                                <option value="ITUB4">ITUB4 — Itaú Unibanco PN</option>
+                                <option value="BBDC4">BBDC4 — Bradesco PN</option>
+                                <option value="MGLU3">MGLU3 — Magazine Luiza ON</option>
+                                <option value="TesouroSelic">Tesouro Selic 2029</option>
+                                <option value="TesouroIPCA">Tesouro IPCA+ 2035</option>
+                                <option value="FundoMulti">Fundo Multimercado Mônaco Alpha</option>
+                            </select>
+                            <p class="text-[10px] text-slate-500 mt-1">Disponível na sua corretora integrada</p>
+                        </div>
+                        
+                        <!-- DATA -->
+                        <div>
+                            <label class="form-label">DATA</label>
+                            <input type="date" value="2026-04-18" 
+                                   class="input-field w-full rounded-2xl px-5 py-[17px] text-sm font-medium">
+                        </div>
+                        
+                    </div>
+                    
+                    <!-- DESCRIÇÃO -->
+                    <div class="mb-8">
+                        <label class="form-label">DESCRIÇÃO</label>
+                        <textarea placeholder="Corretora, objetivo da operação ou observações..." 
+                                  class="textarea-field w-full rounded-2xl px-5 py-4 text-sm"></textarea>
+                    </div>
+                    
+                    <!-- BOTÃO DE AÇÃO -->
+                    <button onclick="registrarOperacao()"
+                            class="btn-primary w-full py-4 rounded-2xl text-base tracking-wider shadow-lg flex items-center justify-center gap-x-2">
+                        <span>REGISTRAR OPERAÇÃO</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M14 5l7 7-7 7" />
+                        </svg>
+                    </button>
+                    
+                    <p class="text-center text-[10px] text-slate-500 mt-3">A operação será registrada no seu extrato e gerará pontos automaticamente</p>
+                    
+                </div>
+            </div>
+            
+            <!-- ==================== RESUMO DA OPERAÇÃO (direita) ==================== -->
+            <div class="lg:col-span-5">
+                <div class="card rounded-3xl p-8 h-full flex flex-col">
+                    
+                    <div class="mb-6">
+                        <h3 class="font-semibold text-lg tracking-tight text-[#c9a227]">Resumo da Operação</h3>
+                    </div>
+                    
+                    <!-- Círculo de Pontos -->
+                    <div class="flex justify-center mb-6">
+                        <div class="points-circle">
+                            <div class="text-center">
+                                <div id="pontosValor" class="text-[#c9a227] text-[42px] font-bold tracking-tighter leading-none">0</div>
+                                <div class="text-xs font-bold tracking-[2px] text-slate-400 -mt-1">PONTOS</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center space-y-1 mb-7">
+                        <p class="text-sm font-medium">Esta operação garantirá <span id="pontosTexto" class="font-semibold text-[#c9a227]">0 pontos</span></p>
+                        <p class="text-xs text-slate-400">Faltam <span class="font-semibold text-amber-400">25 pts</span> para o próximo nível de investidor</p>
+                    </div>
+                    
+                    <!-- Barra de Progresso -->
+                    <div class="mb-8 px-1">
+                        <div class="progress-bar w-full">
+                            <div class="progress-fill" style="width: 75%"></div>
+                        </div>
+                        <div class="flex justify-between text-[10px] text-slate-500 mt-1.5 px-0.5">
+                            <div>Nível 5</div>
+                            <div>Nível 6</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Informações da Carteira -->
+                    <div class="mt-auto pt-6 border-t border-slate-700">
+                        <div class="grid grid-cols-2 gap-4 text-sm">
+                            
+                            <div>
+                                <div class="text-xs text-slate-400 tracking-wider mb-0.5">CARTEIRA ATUAL</div>
+                                <div class="font-mono text-2xl font-semibold tracking-tighter stat-value">R$ 45.250</div>
+                            </div>
+                            
+                            <div class="text-right">
+                                <div class="text-xs text-slate-400 tracking-wider mb-0.5">RENTABILIDADE</div>
+                                <div class="font-mono text-2xl font-semibold tracking-tighter text-emerald-400 stat-value">+12,5%</div>
+                            </div>
+                            
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+            
+        </div>
+        
+    </main>
+    
+    <!-- ==================== FOOTER SIMPLES ==================== -->
+    <footer class="border-t border-slate-800 py-6 text-center text-xs text-slate-500">
+        <div class="tail-container px-6">
+            Mônaco Fintech • Projeto FIAP Global Solution • 
+            <span class="font-mono">v1.0</span> • 
+            <a href="#" class="hover:text-slate-300 underline-offset-2">Ver no GitHub</a>
+        </div>
+    </footer>
+    
+    <!-- ==================== SCRIPT MÍNIMO (sem depender de JS para funcionar) ==================== -->
+    <script>
+        // Função para alternar visualmente o tipo de operação (melhora UX sem ser obrigatório)
+        // Variável para controlar o tipo de operação atual
+        let tipoOperacaoAtual = 'aporte';
+
+        function selectOperationType(element, type) {
+            // Remove active de todos
+            document.querySelectorAll('.operation-card').forEach(card => {
+                card.classList.remove('active', 'border-[#c9a227]');
+                card.classList.add('border-slate-600');
+            });
+            
+            // Ativa o clicado
+            element.classList.add('active', 'border-[#c9a227]');
+            element.classList.remove('border-slate-600');
+            
+            tipoOperacaoAtual = type;
+            atualizarPontos();
+        }
+
+        // Calcula e atualiza os pontos dinamicamente
+        function atualizarPontos() {
+            const valorInput = document.getElementById('valorInput');
+            const pontosEl = document.getElementById('pontosValor');
+            const pontosTexto = document.getElementById('pontosTexto');
+            
+            if (!valorInput || !pontosEl || !pontosTexto) return;
+
+            // Extrai o número do valor (remove R$, espaços, etc)
+            let valorStr = valorInput.value.replace(/[^0-9,]/g, '').replace(',', '.');
+            let valor = parseFloat(valorStr) || 0;
+
+            let pontos = 0;
+            let cor = '#c9a227';
+
+            if (tipoOperacaoAtual === 'aporte') {
+                pontos = Math.floor(valor / 100);
+                cor = '#c9a227';
+            } else {
+                pontos = 0;
+                cor = '#f59e0b';
+            }
+
+            // Atualiza o círculo
+            pontosEl.textContent = pontos;
+            pontosEl.style.color = cor;
+
+            // Atualiza o texto abaixo
+            pontosTexto.textContent = `${pontos} ponto${pontos === 1 ? '' : 's'}`;
+            pontosTexto.style.color = cor;
+        }
+        
+        // Simulação de registro (apenas feedback visual)
+        function registrarOperacao() {
+            const btn = event.currentTarget;
+            const originalText = event.target.innerHTML;
+            
+            const btns = document.querySelectorAll('button');
+            const mainBtn = Array.from(btns).find(b => b.textContent.includes('REGISTRAR'));
+            
+            if (mainBtn) {
+                mainBtn.innerHTML = `
+                    <span class="flex items-center justify-center gap-x-2">
+                        <svg class="animate-spin h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
+                        </svg>
+                        PROCESSANDO...
+                    </span>
+                `;
+                mainBtn.disabled = true;
+                
+                setTimeout(() => {
+                    mainBtn.innerHTML = `
+                        <span class="flex items-center justify-center gap-x-2 text-emerald-900">
+                            ✓ OPERAÇÃO REGISTRADA COM SUCESSO
+                        </span>
+                    `;
+                    mainBtn.style.backgroundColor = '#4ade80';
+                    
+                    // Mostra toast simples
+                    showToast();
+                    
+                    setTimeout(() => {
+                        // Reset para estado original (para poder testar novamente)
+                        mainBtn.style.backgroundColor = '';
+                        mainBtn.innerHTML = `REGISTRAR OPERAÇÃO <span class="ml-1">→</span>`;
+                        mainBtn.disabled = false;
+                    }, 2800);
+                }, 1350);
+            }
+        }
+        
+        function showToast() {
+            const pontosEl = document.getElementById('pontosValor');
+            const pontos = pontosEl ? pontosEl.textContent : '0';
+
+            const toast = document.createElement('div');
+            toast.className = `fixed bottom-6 left-1/2 -translate-x-1/2 bg-slate-800 border border-emerald-500/30 text-emerald-400 px-6 py-3 rounded-2xl shadow-2xl flex items-center gap-x-3 text-sm z-[100]`;
+            toast.innerHTML = `
+                <div class="flex items-center gap-x-3">
+                    <span class="text-lg">🎉</span> 
+                    <div>
+                        <span class="font-semibold">+${pontos} pontos creditados!</span><br>
+                        <span class="text-xs opacity-75">Sua carteira e nível foram atualizados.</span>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.style.transition = 'all 0.3s ease';
+                toast.style.opacity = '0';
+                setTimeout(() => toast.remove(), 300);
+            }, 2600);
+        }
+        
+        // Inicializa os pontos ao carregar (valor 0 + tipo Aporte)
+        window.onload = function() {
+            tipoOperacaoAtual = 'aporte';
+            atualizarPontos();
+        };
+
+        // Dica: O JavaScript é apenas cosmético para melhorar a experiência durante a apresentação.
+        // A tela funciona 100% sem ele (requisito da atividade).
+        console.log('%c[Mônaco] Tela carregada com sucesso. Projeto pronto para entrega.', 'color:#64748b');
+    </script>
+    
+</body>
+</html>

@@ -1,0 +1,227 @@
+/* ============================================
+   MÔNACO - Fintech Gamificada
+   Estilos customizados complementares ao Tailwind
+   ============================================ */
+
+:root {
+  --gold: #c9a227;
+  --gold-dark: #a67c00;
+  --bg-primary: #0f172a;
+  --bg-card: #1e2937;
+  --bg-input: #ffffff;        /* Branco como na referência */
+  --text-input: #0f172a;      /* Texto escuro para usabilidade */
+  --text-input-light: #94a3b8; /* Texto claro para o campo de valor (estilo referência) */
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --border-color: #475569;
+}
+
+body {
+  font-family: 'Inter', system_ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+/* Container customizado (substitui o container do Tailwind pra ter mais controle) */
+.tail-container {
+  max-width: 1280px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Header / Navbar */
+.navbar {
+  background-color: #0f172a;
+  border-bottom: 1px solid #334155;
+}
+
+.nav-link {
+  position: relative;
+  transition: color 0.2s ease;
+}
+
+.nav-link.active {
+  color: #f1f5f9;
+}
+
+.nav-link.active::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: var(--gold);
+}
+
+/* Cards */
+.card {
+  background-color: var(--bg-card);
+  border: 1px solid #334155;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+}
+
+/* Form elements */
+.input-field {
+  background-color: var(--bg-input);
+  border: 1px solid #e2e8f0;
+  color: var(--text-input);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  font-weight: 500;
+  border-radius: 14px;
+}
+
+.input-field:focus {
+  outline: none;
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(201, 162, 39, 0.12);
+}
+
+/* Estilo especial para o campo grande de VALOR (combinar com a referência) */
+.input-value {
+  color: var(--text-input-light);
+  font-weight: 400;
+  letter-spacing: -0.5px;
+}
+
+.select-field {
+  background-color: var(--bg-input);
+  border: 1px solid #e2e8f0;
+  color: var(--text-input);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3E%3Cpath stroke='%2394a3b8' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M6 8l4 4 4-4'/%3E%3C/svg%3E");
+  background-position: right 0.75rem center;
+  background-repeat: no-repeat;
+  background-size: 1.25em 1.25em;
+  padding-right: 2.5rem;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  font-weight: 500;
+  border-radius: 14px;
+}
+
+.select-field:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(201, 162, 39, 0.12);
+}
+
+/* Força texto preto nas opções do dropdown (compatibilidade entre navegadores) */
+select.select-field,
+select.select-field option {
+  color: #0f172a !important;
+}
+
+select.select-field option {
+  background-color: #ffffff !important;
+}
+
+.textarea-field {
+  background-color: var(--bg-input);
+  border: 1px solid #e2e8f0;
+  color: var(--text-input);
+  resize: vertical;
+  min-height: 90px;
+  font-weight: 400;
+  border-radius: 14px;
+}
+
+.textarea-field:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(201, 162, 39, 0.12);
+}
+
+/* Operation Type Cards */
+.operation-card {
+  background-color: #1e2937;
+  border: 2px solid #475569;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.operation-card.active {
+  border-color: var(--gold);
+  background-color: #1e2937;
+  box-shadow: 0 0 0 3px rgba(201, 162, 39, 0.15);
+}
+
+.operation-card:hover:not(.active) {
+  border-color: #64748b;
+}
+
+/* Points Circle */
+.points-circle {
+  width: 140px;
+  height: 140px;
+  border: 6px solid #c9a227;
+  background-color: #1e2937;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  border-radius: 9999px;
+  position: relative;
+}
+
+.points-circle::before {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 9999px;
+  border: 1px solid rgba(201, 162, 39, 0.3);
+}
+
+/* Progress Bar */
+.progress-bar {
+  height: 6px;
+  background-color: #334155;
+  border-radius: 9999px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(to right, #c9a227, #d4af37);
+  border-radius: 9999px;
+  transition: width 0.4s ease;
+}
+
+/* Button */
+.btn-primary {
+  background-color: #c9a227;
+  color: #0f172a;
+  font-weight: 600;
+  transition: all 0.2s ease;
+  letter-spacing: 0.025em;
+}
+
+.btn-primary:hover {
+  background-color: #d4af37;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+/* Stats */
+.stat-value {
+  font-feature-settings: "tnum";
+  font-variant-numeric: tabular-nums;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1024px) {
+  .points-circle {
+    width: 120px;
+    height: 120px;
+  }
+}
+
+/* Subtle polish for professional fintech feel */
+.glass {
+  background: rgba(30, 41, 55, 0.95);
+  backdrop-filter: blur(12px);
+}
